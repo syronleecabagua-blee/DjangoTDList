@@ -1,0 +1,699 @@
+/* ===========================
+   SMARTTASK LIQUID GLASS UI
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+:root{
+    --bg-start:#60a5fa;
+    --bg-mid:#3b82f6;
+    --bg-end:#7c3aed;
+    --bg-accent:#06b6d4;
+    --surface:rgba(255,255,255,.16);
+    --surface-strong:rgba(255,255,255,.22);
+    --text:#111827;
+    --text-muted:#475569;
+    --input-bg:rgba(255,255,255,.20);
+    --input-placeholder:rgba(17,24,39,.7);
+    --button-text:#2563eb;
+    --button-bg:white;
+}
+
+body{
+    opacity:0;
+    background:linear-gradient(
+        -45deg,
+        var(--bg-start),
+        var(--bg-mid),
+        var(--bg-end),
+        var(--bg-accent)
+    );
+    background-size:400% 400%;
+    animation:bgMove 18s ease infinite;
+    min-height:100vh;
+    overflow-x:hidden;
+    color:var(--text);
+    transition:opacity .5s, background .35s, color .35s, transform .35s;
+}
+
+body.dark{
+    --bg-start:#020617;
+    --bg-mid:#0f172a;
+    --bg-end:#111827;
+    --bg-accent:#1e293b;
+    --surface:rgba(17,24,39,.45);
+    --surface-strong:rgba(255,255,255,.08);
+    --text:#f8fafc;
+    --text-muted:#d1d5db;
+    --input-bg:rgba(255,255,255,.08);
+    --input-placeholder:#d1d5db;
+    --button-text:white;
+    --button-bg:#3b82f6;
+}
+
+/*========================*/
+
+@keyframes bgMove{
+
+0%{
+
+background-position:0% 50%;
+
+}
+
+50%{
+
+background-position:100% 50%;
+
+}
+
+100%{
+
+background-position:0% 50%;
+
+}
+
+}
+
+/*========================*/
+
+.bg1,
+.bg2,
+.bg3{
+
+position:fixed;
+
+border-radius:50%;
+
+filter:blur(90px);
+
+opacity:.45;
+
+z-index:-1;
+
+}
+
+.bg1{
+
+width:320px;
+height:320px;
+
+background:#ffffff;
+
+top:-70px;
+left:-80px;
+
+}
+
+.bg2{
+
+width:250px;
+height:250px;
+
+background:#8b5cf6;
+
+bottom:80px;
+right:-60px;
+
+}
+
+.bg3{
+
+width:220px;
+height:220px;
+
+background:#38bdf8;
+
+top:45%;
+left:40%;
+
+}
+
+/*========================*/
+
+.glass-nav{
+
+width:92%;
+
+margin:25px auto;
+
+padding:18px 30px;
+
+display:flex;
+
+align-items:center;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(30px);
+
+-webkit-backdrop-filter:blur(30px);
+
+border:1px solid rgba(255,255,255,.25);
+
+border-radius:22px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+
+}
+
+/*========================*/
+
+.logo{
+
+font-size:28px;
+
+font-weight:700;
+
+letter-spacing:.5px;
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+}
+
+.nav-actions{
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+margin-left:auto;
+
+white-space:nowrap;
+
+}
+
+.logout-bottom-button{
+
+position:fixed;
+
+right:24px;
+
+bottom:24px;
+
+padding:14px 22px;
+
+border-radius:22px;
+
+background:rgba(255,255,255,.18);
+
+backdrop-filter:blur(25px);
+
+-webkit-backdrop-filter:blur(25px);
+
+border:1px solid rgba(255,255,255,.25);
+
+color:var(--text);
+
+font-weight:600;
+
+text-decoration:none;
+
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+
+transition:transform .35s, background .35s, border-color .35s;
+
+z-index:99;
+
+}
+
+.logout-bottom-button:hover{
+
+transform:translateY(-3px);
+
+background:rgba(255,255,255,.28);
+
+}
+
+/*========================*/
+
+#themeButton{
+
+width:55px;
+
+height:55px;
+
+border:none;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.20);
+
+color:white;
+
+font-size:22px;
+
+cursor:pointer;
+
+transition:transform .35s, background .35s, color .35s, box-shadow .35s;
+
+backdrop-filter:blur(25px);
+
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+}
+
+#themeButton:hover{
+
+transform:rotate(180deg) scale(1.05);
+
+background:white;
+
+color:#2563eb;
+
+}
+
+/*========================*/
+
+.container{
+
+max-width:1200px;
+
+}
+
+/*========================*/
+
+.glass-card{
+
+background:rgba(255,255,255,.18);
+
+backdrop-filter:blur(30px);
+
+border:1px solid rgba(255,255,255,.25);
+
+border-radius:30px;
+
+padding:35px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+
+margin-bottom:35px;
+
+transition:background .35s, border-color .35s, transform .35s;
+
+}
+
+/*========================*/
+
+.glass-card h2{
+
+margin-bottom:20px;
+
+font-weight:600;
+
+}
+
+/*========================*/
+
+input,
+textarea{
+
+width:100%;
+
+padding:18px;
+
+margin-top:15px;
+
+border:none;
+
+outline:none;
+
+border-radius:18px;
+
+background:var(--input-bg);
+
+color:var(--text);
+
+backdrop-filter:blur(20px);
+
+transition:.3s;
+
+}
+
+input::placeholder,
+textarea::placeholder{
+
+color:var(--input-placeholder);
+
+}
+
+input:focus,
+textarea:focus{
+
+background:rgba(255,255,255,.30);
+
+transform:scale(1.01);
+
+}
+
+/*========================*/
+
+.glass-button{
+
+margin-top:20px;
+
+border:none;
+
+padding:16px 30px;
+
+border-radius:18px;
+
+background:white;
+
+color:#2563eb;
+
+font-weight:600;
+
+font-size:17px;
+
+cursor:pointer;
+
+transition:.35s;
+
+}
+
+.glass-button:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 10px 25px rgba(255,255,255,.25);
+
+}
+
+/*========================*/
+
+.search-box{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+padding:18px 22px;
+
+margin-bottom:35px;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(25px);
+
+border-radius:20px;
+
+border:1px solid rgba(255,255,255,.2);
+
+}
+
+.search-box i{
+
+font-size:22px;
+
+}
+
+.search-box input{
+
+margin:0;
+
+background:transparent;
+
+}
+
+/*========================*/
+
+.task-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+gap:28px;
+
+}
+
+/*========================*/
+
+.task-card{
+
+background:rgba(255,255,255,.16);
+
+backdrop-filter:blur(30px);
+
+border-radius:28px;
+
+padding:28px;
+
+border:1px solid rgba(255,255,255,.22);
+
+transition:transform .35s, background .35s, border-color .35s, box-shadow .35s;
+
+box-shadow:0 12px 30px rgba(0,0,0,.12);
+
+}
+
+.task-card:hover{
+
+transform:translateY(-10px) scale(1.02);
+
+}
+
+/*========================*/
+
+.task-header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:15px;
+
+}
+
+.task-header h3{
+
+font-size:23px;
+
+font-weight:600;
+
+}
+
+/*========================*/
+
+.badge{
+
+padding:8px 14px;
+
+border-radius:30px;
+
+font-size:13px;
+
+}
+
+.pending{
+
+background:#f59e0b;
+
+}
+
+.success{
+
+background:#10b981;
+
+}
+
+/*========================*/
+
+.actions{
+
+display:flex;
+
+gap:14px;
+
+margin-top:25px;
+
+}
+
+.actions a{
+
+width:48px;
+
+height:48px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+border-radius:50%;
+
+background:var(--surface);
+
+color:var(--text);
+
+text-decoration:none;
+
+font-size:20px;
+
+transition:.35s;
+
+}
+
+.actions a:hover{
+
+background:white;
+
+color:#2563eb;
+
+transform:scale(1.15);
+
+}
+
+/*========================*/
+
+.empty{
+
+padding:70px;
+
+text-align:center;
+
+background:rgba(255,255,255,.15);
+
+border-radius:30px;
+
+backdrop-filter:blur(30px);
+
+}
+
+.empty i{
+
+font-size:80px;
+
+margin-bottom:20px;
+
+display:block;
+
+}
+
+/*========================*/
+
+@media(max-width:768px){
+
+.glass-nav{
+
+padding:15px;
+
+}
+
+.logo{
+
+font-size:22px;
+
+}
+
+.glass-card{
+
+padding:25px;
+
+}
+
+.task-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+/* ==========================
+   DARK MODE FIXES
+========================== */
+
+body.dark .glass-card,
+body.dark .task-card,
+body.dark .glass-nav,
+body.dark .search-box,
+body.dark .empty{
+
+    background:rgba(17,24,39,.45);
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+body.dark input,
+body.dark textarea{
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+}
+
+body.dark input::placeholder,
+body.dark textarea::placeholder{
+
+    color:#d1d5db;
+
+}
+
+body.dark .glass-button{
+
+    background:#3b82f6;
+
+    color:white;
+
+}
+
+body.dark .glass-button:hover{
+
+    background:#60a5fa;
+
+}
+
+body.dark .actions a{
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+}
+
+body.dark .actions a:hover{
+
+    background:white;
+
+    color:#2563eb;
+
+}
+
+body.dark .badge.pending{
+
+    background:#d97706;
+
+}
+
+body.dark .badge.success{
+
+    background:#059669;
+
+}
+
